@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>球速体育 · 快速定位你的比赛视野</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f2f6fa;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1a2634;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page {
+      max-width: 1140px;
+      width: 100%;
+    }
+
+    /* 网格卡片背景 + 蓝绿色点缀 */
+    .hero {
+      background: linear-gradient(135deg, #0f2a3d 0%, #1b4b5a 100%);
+      border-radius: 2rem;
+      padding: 2.5rem 2rem;
+      margin-bottom: 2.5rem;
+      color: #e6f0f5;
+      box-shadow: 0 8px 20px rgba(0, 40, 50, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -10%;
+      width: 60%;
+      height: 140%;
+      background: radial-gradient(circle at 30% 40%, rgba(0, 200, 180, 0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      position: relative;
+    }
+
+    .hero .sub {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      max-width: 85%;
+      color: #bcd9e0;
+      position: relative;
+    }
+
+    .hero .sub a {
+      color: #7eddd4;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+
+    .hero .sub a:hover {
+      color: #b0f0e8;
+    }
+
+    /* 网格卡片容器 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      padding: 1.75rem 1.5rem;
+      box-shadow: 0 3px 10px rgba(0, 30, 40, 0.07);
+      border-left: 5px solid #2f9b93;
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 24px rgba(0, 50, 60, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #0f3f44;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .card h3 i {
+      font-style: normal;
+      font-size: 1.3rem;
+      color: #2f9b93;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #2d3b47;
+      margin-bottom: 0.25rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #d9f0ec;
+      color: #105a55;
+      border-radius: 20px;
+      padding: 0.15rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+
+    /* 使用建议 / 场景说明 */
+    .section-block {
+      background: #ffffff;
+      border-radius: 1.8rem;
+      padding: 2rem 1.8rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 3px 12px rgba(0, 30, 40, 0.06);
+      border: 1px solid #dce8ec;
+    }
+
+    .section-block h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #13424a;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #b5d9d4;
+      padding-bottom: 0.4rem;
+      display: inline-block;
+    }
+
+    .section-block ul {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+
+    .section-block li {
+      padding: 0.6rem 0 0.6rem 1.8rem;
+      position: relative;
+      font-size: 0.98rem;
+      color: #1d2f38;
+      border-bottom: 1px solid #edf2f5;
+    }
+
+    .section-block li:last-child {
+      border-bottom: 0;
+    }
+
+    .section-block li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #2f9b93;
+      font-weight: 700;
+    }
+
+    .hint-box {
+      background: #eaf5f2;
+      border-radius: 1.2rem;
+      padding: 1.2rem 1.5rem;
+      margin: 2rem 0 1.5rem;
+      border-left: 5px solid #259188;
+      font-size: 0.95rem;
+      color: #15363d;
+    }
+
+    .hint-box strong {
+      color: #115c59;
+    }
+
+    .faq-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .faq-item {
+      background: #f9fcfd;
+      border-radius: 1rem;
+      padding: 0.8rem 1.2rem;
+      border: 1px solid #d1e2e6;
+    }
+
+    .faq-item .q {
+      font-weight: 600;
+      color: #13424a;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .faq-item .a {
+      color: #2f4855;
+      font-size: 0.92rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 2rem 0 0.5rem;
+      color: #54707a;
+      font-size: 0.9rem;
+      border-top: 1px solid #d1e2e8;
+      margin-top: 1.5rem;
+    }
+
+    .footer-note a {
+      color: #1b6b64;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+
+    /* 移动端微调 */
+    @media (max-width: 480px) {
+      .hero {
+        padding: 1.8rem 1.2rem;
+      }
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+      .hero .sub {
+        max-width: 100%;
+        font-size: 1rem;
+      }
+      .card {
+        padding: 1.25rem 1rem;
+      }
+      .section-block {
+        padding: 1.5rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Hero 区域：摘要 + 自然链接 -->
+  <div class="hero">
+    <h1>球速体育 · 比赛信息一目了然</h1>
+    <div class="sub">
+      面向希望快速识别赛事动态的用户，<a href="https://root-qiusu.com">球速体育</a> 提供精简直观的体育数据聚合。
+      无需复杂导航，打开页面即可获取核心赛况、赛程与队伍数据，帮助你在信息碎片中建立清晰视野。
+    </div>
+  </div>
+
+  <!-- 亮点卡片网格（3列响应式） -->
+  <div class="card-grid">
+    <div class="card">
+      <h3><i>⚡</i> 即时框架</h3>
+      <p>赛事列表与比分采用轻量化设计，减少加载等待。页面结构围绕「快速定位」优化，关键信息在前两层展示。</p>
+      <span class="tag">响应式</span>
+    </div>
+    <div class="card">
+      <h3><i>📊</i> 数据摘要</h3>
+      <p>每场比赛附带基础统计（控球率、射正、黄牌等），不堆砌冗余数字，只保留有助于判断局势的核心指标。</p>
+      <span class="tag">精炼</span>
+    </div>
+    <div class="card">
+      <h3><i>🧭</i> 场景适配</h3>
+      <p>从赛前预览到赛后回顾，页面内容按时间线组织。移动端手势优化，横滑切换赛事轮次或联赛分类。</p>
+      <span class="tag">触屏友好</span>
+    </div>
+  </div>
+
+  <!-- 使用建议 + 场景说明 -->
+  <div class="section-block">
+    <h2>使用建议 · 场景</h2>
+    <ul>
+      <li><strong>赛前快速浏览</strong> — 查看当日重点对阵、开球时间及近期交锋记录，辅助判断比赛基调。</li>
+      <li><strong>实时追踪</strong> — 比赛进行时自动刷新关键事件（进球、红牌、点球），无需手动刷新页面。</li>
+      <li><strong>赛后回顾</strong> — 完整比赛统计及走势图，方便复盘战术变化或球员表现。</li>
+      <li><strong>多联赛切换</strong> — 支持主流联赛与杯赛（英超、西甲、欧冠、亚冠等），通过顶部标签快速过滤。</li>
+    </ul>
+  </div>
+
+  <!-- 可信但克制的访问说明 + 嵌入链接到句子 -->
+  <div class="hint-box">
+    <strong>关于访问 <a href="https://root-qiusu.com" style="color:#17635d;text-decoration:underline;">球速体育</a> 的说明</strong><br>
+    网站采用静态页面 + 数据接口分离架构，页面内容不存储用户个人数据，不主动推送弹窗。所有比分与赛程数据来源于公开体育统计，更新频率为实时（延迟约30–60秒）。建议通过标准浏览器直接访问，无需安装额外插件。如遇加载异常，可尝试清除缓存或刷新页面。
+  </div>
+
+  <!-- FAQ 摘要（2–3个常见问题） -->
+  <div class="section-block" style="padding-bottom:1.5rem;">
+    <h2>常见疑问 · 摘要</h2>
+    <div class="faq-mini">
+      <div class="faq-item">
+        <span class="q">Q: 是否支持历史比赛查询？</span>
+        <span class="a">目前提供最近7个自然日的赛事数据，历史深度查询功能正在规划中。当前页面默认展示当日及明日赛程。</span>
+      </div>
+      <div class="faq-item">
+        <span class="q">Q: 移动端是否和桌面端内容一致？</span>
+        <span class="a">核心数据完全一致，移动端采用卡片纵向布局及触控优化，比赛详情页以折叠面板呈现，保持浏览流畅。</span>
+      </div>
+      <div class="faq-item">
+        <span class="q">Q: 是否需要注册或登录？</span>
+        <span class="a">不需要。所有公开内容无需身份验证即可浏览。后续可能增加个性化订阅功能，将保持可选且免费。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer 中再次出现链接（但已经满足至少一次要求，这里作为自然句子） -->
+  <div class="footer-note">
+    <p>页面中所有赛事信息仅供参考，最终以官方发布为准。使用 <a href="https://root-qiusu.com">球速体育</a> 即表示你理解以上说明。</p>
+    <p style="margin-top:0.3rem; opacity:0.6;">© 2025 · 数据驱动 · 简洁为佳</p>
+  </div>
+
+</div>
+</body>
+</html>
